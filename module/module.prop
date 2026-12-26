@@ -1,6 +1,6 @@
 id=rodin_mdvc_volte
 name=Rodin VoLTE + VoWiFi
-version=v5
-versionCode=5
+version=v6
+versionCode=6
 author=db
-description=Uses each SIM operator code for local MediaTek MDVC and Android VoLTE/VoWiFi carrier overrides on Rodin.
+description=Enables VoLTE and Wi-Fi calling on AOSP ROMs for Poco X7 Pro (rodin). Default carriers: ONDO and Unitel. Edit /data/adb/rodin_volte.conf to change them.

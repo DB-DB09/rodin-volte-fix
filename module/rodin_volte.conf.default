@@ -1,0 +1,4 @@
+# Carriers to enable, as MCC+MNC codes separated by spaces.
+# 42833 = ONDO, 42888 = Unitel. Use PLMNS="all" for every SIM (untested carriers may misbehave).
+# Reboot after editing.
+PLMNS="42833 42888"

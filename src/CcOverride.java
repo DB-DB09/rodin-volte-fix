@@ -2,7 +2,8 @@ import android.os.IBinder;
 import android.os.PersistableBundle;
 import java.lang.reflect.Method;
 
-/** Usage: CcOverride <slotIndex> key=value [key=value...]   (non-persistent carrier config override) */
+/** Usage: CcOverride <slotIndex> key=value [key=value...]   (non-persistent carrier config override)
+ *         CcOverride <slotIndex> clear                       (drop the overrides for that slot) */
 public class CcOverride {
     static IBinder svc(String name) throws Exception {
         Class<?> sm = Class.forName("android.os.ServiceManager");
@@ -24,14 +25,20 @@ public class CcOverride {
         int subId = (r instanceof int[]) ? ((int[]) r)[0] : (Integer) r;
         if (subId < 0) { System.out.println("slot " + slot + ": no active subscription"); System.exit(2); }
 
+        Object cc = asIface("com.android.internal.telephony.ICarrierConfigLoader$Stub", svc("carrier_config"));
+        Method oc = find(cc, "overrideConfig", 3);
+        if (a.length == 2 && a[1].equals("clear")) {
+            oc.invoke(cc, subId, null, false);
+            System.out.println("slot " + slot + " subId " + subId + " override cleared");
+            return;
+        }
+
         PersistableBundle b = new PersistableBundle();
         for (int i = 1; i < a.length; i++) {
             String[] kv = a[i].split("=", 2);
             if (kv[1].equals("true") || kv[1].equals("false")) b.putBoolean(kv[0], Boolean.parseBoolean(kv[1]));
             else b.putInt(kv[0], Integer.parseInt(kv[1]));
         }
-        Object cc = asIface("com.android.internal.telephony.ICarrierConfigLoader$Stub", svc("carrier_config"));
-        Method oc = find(cc, "overrideConfig", 3);
         oc.invoke(cc, subId, b, false);
         System.out.println("slot " + slot + " subId " + subId + " override applied: " + b);
     }
