@@ -4,8 +4,7 @@ A KernelSU/Magisk module that enables VoLTE and Wi-Fi calling on AOSP-based ROMs
 
 ## Status
 
-- **v6 is untested on a phone.** It passes simulated tests only.
-- The method was confirmed on a phone with v4 for ONDO and Unitel.
+v6 is confirmed working on a Poco X7 Pro.
 
 ## Why it is needed
 

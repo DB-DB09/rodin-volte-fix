@@ -1,6 +1,8 @@
 # Changelog
 
-## v6 (not yet tested on a phone)
+## v6
+
+Confirmed working on a phone.
 
 - Waits for the radio service to be ready before sending, including after a radio crash.
 - Checks results, logs failures and retries them.
