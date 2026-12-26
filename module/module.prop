@@ -1,0 +1,6 @@
+id=rodin_mdvc_volte
+name=Rodin VoLTE + VoWiFi
+version=v5
+versionCode=5
+author=db
+description=Uses each SIM operator code for local MediaTek MDVC and Android VoLTE/VoWiFi carrier overrides on Rodin.
